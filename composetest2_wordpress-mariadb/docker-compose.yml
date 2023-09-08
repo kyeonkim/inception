@@ -16,6 +16,14 @@ services:
       - 9000:80
     restart: always
     env_file: .env
+  # nginx:
+  #     container_name: nginx
+  #     image: "nginx:latest"
+  #     restart: always
+  #     ports:
+  #      - "80:80"
+  #     volumes:
+  #      - ./my_nginx:/var/www/html
 volumes:
   db_data:
     driver: local
