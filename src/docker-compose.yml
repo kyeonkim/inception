@@ -8,13 +8,38 @@ services:
       - db_data:/var/lib/mysql
     restart: always
     env_file: .env
-      
-  # proxy:
-  #   image: nginx
-  #   volumes:
-  #     - type: bind
-  #       source: ./requirements/nginx/Dockerfile
-  #       target: ./requirements/nginx/conf/default.conf
-  #       read_only: true
+  wordpress:
+    image: wordpress:latest
+    volumes:
+      - wp_data:/var/www/html
+    ports:
+      - 9000:80
+    restart: always
+    env_file: .env
+  # nginx:
+  #     container_name: nginx
+  #     image: "nginx:latest"
+  #     restart: always
   #     ports:
-  #       - 80:80
+  #      - "80:80"
+  #     volumes:
+  #      - server_data:/var/www/html
+volumes:
+  db_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: '/home/kyeonkim/inception/src/requirements/mariadb/volume'
+      o: bind
+  wp_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: '/home/kyeonkim/inception/src/requirements/wordpress/volume'
+      o: bind
+  # server_data:
+  #   driver: local
+  #   driver_opts:
+  #     type: none
+  #     device: '/home/kyeonkim/inception/src/requirements/nginx/volume'
+  #     o: bind
