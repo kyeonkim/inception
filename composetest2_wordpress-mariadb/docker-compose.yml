@@ -8,24 +8,24 @@ services:
       - db_data:/var/lib/mysql
     restart: always
     env_file: .env
-  # wordpress:
-  #   image: wordpress:latest
-  #   volumes:
-  #     - wp_data:/var/www/html
-  #   ports:
-  #     - 9000:80
-  #   restart: always
-  #   env_file: .env
+  wordpress:
+    image: wordpress:latest
+    volumes:
+      - wp_data:/var/www/html
+    ports:
+      - 9000:80
+    restart: always
+    env_file: .env
 volumes:
   db_data:
     driver: local
     driver_opts:
       type: none
-      device: '/home/kyeonkim/Documents/inseption/composetest2wordpress-mariadb/my_db'
+      device: '/home/kyeonkim/inception/composetest2_wordpress-mariadb/my_db'
       o: bind
-  # wp_data:
-  #   driver: local
-  #   driver_opts:
-  #     type: none
-  #     device: '/home/kyeonkim/Documents/inseption/composetest2(wordpress-mariadb)/my_wordpress'
-  #     o: bind
+  wp_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: '/home/kyeonkim/inception/composetest2_wordpress-mariadb/my_wordpress'
+      o: bind
