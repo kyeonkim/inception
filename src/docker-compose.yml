@@ -3,27 +3,39 @@ services:
     image: mariadb:10
     ports:
       - 3306:3306
-    command: '--default-authentication-plugin=mysql_native_password'
+    # command: '--default-authentication-plugin=mysql_native_password'
     volumes:
       - db_data:/var/lib/mysql
     restart: always
     env_file: .env
+    networks:
+      - dbWordpressNet
   wordpress:
-    image: wordpress:latest
-    volumes:
-      - wp_data:/var/www/html
+    # image: wordpress:latest
+    image: wordpress:php8.2-fpm-alpine
     ports:
       - 9000:80
+    volumes:
+      - wp_data:/var/www/html
     restart: always
     env_file: .env
-  # nginx:
-  #     container_name: nginx
-  #     image: "nginx:latest"
-  #     restart: always
-  #     ports:
-  #      - "80:80"
-  #     volumes:
-  #      - server_data:/var/www/html
+    networks: # 컨테이너 간 네트워크 공유
+      - dbWordpressNet
+      - nginxWordpressNet
+    depends_on: # 해당 컨테이너가 실행되기 전에 실행할 컨테이너를 설정
+      - db
+  nginx:
+      image: nginx:alpine
+      restart: always
+      ports:
+        - "80:80"
+      volumes:
+        - server_data:/var/www/html
+        - server_conf:/etc/nginx/default.conf
+      networks:
+        - nginxWordpressNet
+      depends_on:
+        - wordpress
 volumes:
   db_data:
     driver: local
@@ -37,9 +49,20 @@ volumes:
       type: none
       device: '/home/kyeonkim/inception/src/requirements/wordpress/volume'
       o: bind
-  # server_data:
-  #   driver: local
-  #   driver_opts:
-  #     type: none
-  #     device: '/home/kyeonkim/inception/src/requirements/nginx/volume'
-  #     o: bind
+  server_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: '/home/kyeonkim/inception/src/requirements/nginx/volume'
+      o: bind
+  server_conf:
+    driver: local
+    driver_opts:
+      type: none
+      device: '/home/kyeonkim/inception/src/requirements/nginx/conf'
+      o: bind
+networks:
+  dbWordpressNet:
+    driver: bridge
+  nginxWordpressNet:
+    driver: bridge
