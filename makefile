@@ -6,7 +6,7 @@ all:
 	mkdir -p $(NGINX_STORAGE_PATH)
 	mkdir -p $(WORDPRESS_STORAGE_PATH)
 	mkdir -p $(DB_STORAGE_PATH)
-	cd src && docker compose up
+	cd src && docker compose up -d
 
 clean:
 	cd src && docker compose down
@@ -21,4 +21,4 @@ re:
 	make fclean
 	make all
 
-.PHONY: all clean fclean re%
+.PHONY: all clean fclean re

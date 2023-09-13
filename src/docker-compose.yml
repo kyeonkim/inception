@@ -12,9 +12,10 @@ services:
   wordpress:
     # build: ./requirements/wordpress
     # image: wordpress-php:inception
-    image: wordpress:latest
+    # image: wordpress:latest
+    image: wordpress:php8.2-fpm-alpine
     ports:
-      - 9000:80
+      - 9000:9000
     volumes: 
       - wp_data:/var/www/html
     restart: always
@@ -25,10 +26,11 @@ services:
     depends_on: # 해당 컨테이너가 실행되기 전에 실행할 컨테이너를 설정
       - mariadb
   nginx:
-      image: nginx:alpine
+      build: ./requirements/nginx
+      image: nginx:inception
       restart: always
       ports:
-        - "443:80"
+        - "443:443"
       volumes:
         - server_data:/var/www/html
       networks:

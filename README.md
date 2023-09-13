@@ -39,6 +39,8 @@
     
     docker volume rm -f $(sudo docker volume ls -q) : local에 남아있는 volume 전체 제거
 
+    docker image prune -a : docker 에 생성된 이미지 전부 제거
+
 ##### 볼륨 삭제 시 사용중인 컨테이너라고 뜰 때
 
     중단되었지만 docker ps -a 을 써보면 중단만 되고 컨테이너들이 남아있는 것을 볼 수 있다. 볼륨을 제거하기 위해서는 컨테이너가 남아있으면 안되므로
