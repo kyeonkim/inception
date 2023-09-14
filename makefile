@@ -1,9 +1,7 @@
-NGINX_STORAGE_PATH = ./src/requirements/nginx/volume
-WORDPRESS_STORAGE_PATH = ./src/requirements/wordpress/volume
-DB_STORAGE_PATH = ./src/requirements/mariadb/volume
+WORDPRESS_STORAGE_PATH = /home/kyeonkim/data/WordPress
+DB_STORAGE_PATH = /home/kyeonkim/data/DB
 
 all:
-	mkdir -p $(NGINX_STORAGE_PATH)
 	mkdir -p $(WORDPRESS_STORAGE_PATH)
 	mkdir -p $(DB_STORAGE_PATH)
 	cd src && docker compose up -d
@@ -13,9 +11,9 @@ clean:
 
 fclean:
 	cd src && docker compose down -v
-	rm -rf $(NGINX_STORAGE_PATH)
-	rm -rf $(WORDPRESS_STORAGE_PATH)
+	docker image prune -af
 	rm -rf $(DB_STORAGE_PATH)
+	rm -rf $(WORDPRESS_STORAGE_PATH)
 
 re:
 	make fclean
