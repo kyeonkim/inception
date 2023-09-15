@@ -1,5 +1,5 @@
 FROM nginx:alpine
-# 필요한 패키지를 설치합니다. (bash 디버깅, openssl tls 인증서 및 키 생성)
+# 필요한 패키지를 설치합니다. (bash 디버깅 - delete 필요, openssl tls 인증서 및 키 생성)
 RUN apk update && apk add bash
 RUN apk --no-cache add openssl
 # TLS 키와 인증서를 생성합니다.
