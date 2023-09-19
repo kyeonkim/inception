@@ -37,14 +37,6 @@ define('DB_CHARSET', 'utf8');
 /** The database collate type. Don't change this if in doubt. */
 define('DB_COLLATE', '');
 
-// 언어 설정
-define('WPLANG', 'en_US');
-
-// 관리자 계정 설정
-define('WP_ADMIN_USER', getenv('WORDPRESS_ADMIN_USER'));
-define('WP_ADMIN_PASSWORD', getenv('WORDPRESS_ADMIN_PASSWORD'));
-define('WP_ADMIN_EMAIL', getenv('WORDPRESS_ADMIN_EMAIL'));
-
 /**#@+
  * Authentication unique keys and salts.
  *
@@ -88,9 +80,6 @@ $table_prefix = 'wp_';
  * @link https://wordpress.org/documentation/article/debugging-in-wordpress/
  */
 define('WP_DEBUG', false );
-define('FS_METHOD', 'direct');
-define('WP_AUTO_UPDATE_CORE', false);
-define('WP_INSTALLING', false);
 
 /* Add any custom values between this line and the "stop editing" line. */
 /* That's all, stop editing! Happy publishing. */

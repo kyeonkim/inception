@@ -3,25 +3,25 @@ services:
     build: ./requirements/mariadb
     image: mariadb:inception
     container_name: mariadb
+    env_file: .env
     expose:
       - 3306
     volumes:
       - db_data:/var/lib/mysql
-      - db_init:/docker-entrypoint-initdb.d
+      # - db_init:/docker-entrypoint-initdb.d
     restart: always
-    env_file: .env
     networks:
       - dbWordpressNet
   wordpress_php-fpm:
     build: ./requirements/wordpress
     image: wordpress-php:inception
     container_name: wordpress_php-fpm
+    env_file: .env
     expose:
       - 9000
     volumes: 
       - wp_data:/var/www/html/wordpress
     restart: always
-    env_file: .env
     networks: # 컨테이너 간 네트워크 공유
       - dbWordpressNet
       - nginxWordpressNet
@@ -47,12 +47,12 @@ volumes:
       type: none
       device: '/home/kyeonkim/data/DB'
       o: bind
-  db_init:
-    driver: local
-    driver_opts:
-      type: none
-      device: '/home/kyeonkim/inception/srcs/requirements/mariadb/conf'
-      o: bind
+  # db_init:
+  #   driver: local
+  #   driver_opts:
+  #     type: none
+  #     device: '/home/kyeonkim/inception/srcs/requirements/mariadb/conf'
+  #     o: bind
   wp_data:
     driver: local
     driver_opts:
