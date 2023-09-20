@@ -1,9 +1,9 @@
 services:
   mariadb:
+    env_file: .env
     build: ./requirements/mariadb
     image: mariadb:inception
     container_name: mariadb
-    env_file: .env
     expose:
       - 3306
     volumes:
@@ -13,10 +13,10 @@ services:
     networks:
       - dbWordpressNet
   wordpress_php-fpm:
+    env_file: .env
     build: ./requirements/wordpress
     image: wordpress-php:inception
     container_name: wordpress_php-fpm
-    env_file: .env
     expose:
       - 9000
     volumes: 
