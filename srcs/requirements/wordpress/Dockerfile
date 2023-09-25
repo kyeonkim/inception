@@ -87,7 +87,8 @@ RUN apk update && apk add --no-cache \
     php7-zlib \
     php7-curl \
     php7-phar \
-    php7-json
+    php7-json \
+    php7-mbstring
 # php-fpm 설정에 필요한 파일 복사
 COPY ./conf/php-fpm/www.conf /etc/php7/php-fpm.d
 # wp-cli를 다운로드하고 설치합니다. (wp cli : cli 로 wordpress 사용)
@@ -99,7 +100,14 @@ RUN chmod +x /var/www/html/run_wordpress.sh
 # wordpress 설치. 언어는 영어로 설정. 파일 권한을 www-data 도 접근할 수 있도록 변경.
 RUN wp core download --allow-root --path=/var/www/html/wordpress --locale=en_US
 # wp-config.php 파일을 복사합니다.
-COPY ./conf/wordpress/wp-config.php /var/www/html/wordpress/wp-config.php 
+# COPY ./conf/wordpress/wp-config.php /var/www/html/wordpress/wp-config.php 
+WORKDIR /var/www/html/wordpress
+RUN mv wp-config-sample.php wp-config.php
+# FIX !!! ========================================================== 환경 변수를 사용하기 위해 sh 로 실행해야함
+RUN sed -i "s/'database_name_here'/'wordpress'/g" wp-config.php && \
+    sed -i "s/'username_here'/'wordpress'/g" wp-config.php && \
+    sed -i "s/'password_here'/'wordpress'/g" wp-config.php && \
+    sed -i "s/'localhost'/'mariadb'/g" wp-config.php
 # 포트를 노출할 수 있습니다. 웹 서버 (예: Nginx)와 연결하기 위해 사용됩니다.
 EXPOSE 9000
 # docker 에서도 signal 을 받을 수 있도록 dump-init 를 이용

@@ -3,7 +3,7 @@ FROM alpine:3.17
 # 패키지 업데이트 및 MariaDB 설치
 RUN apk add --no-cache mariadb mariadb-client openrc
 # MariaDB 설정 파일 복사
-COPY ./conf/my.cnf /etc/mysql/my.cnf
+COPY ./conf/mariadb-server.cnf /etc/my.cnf.d/
 # 데이터베이스 설정 및 실행 파일 복사
 RUN mkdir -p /var/run/mysqld
 COPY ./tools/run_mariadb.sh /var/run/mysqld/

@@ -8,7 +8,6 @@ services:
       - 3306
     volumes:
       - db_data:/var/lib/mysql
-      # - db_init:/docker-entrypoint-initdb.d
     restart: always
     networks:
       - dbWordpressNet
@@ -47,12 +46,6 @@ volumes:
       type: none
       device: '/home/kyeonkim/data/DB'
       o: bind
-  # db_init:
-  #   driver: local
-  #   driver_opts:
-  #     type: none
-  #     device: '/home/kyeonkim/inception/srcs/requirements/mariadb/tools'
-  #     o: bind
   wp_data:
     driver: local
     driver_opts:
