@@ -1,5 +1,5 @@
-# 베이스 이미지를 Alpine Linux 3.14으로 선택합니다.
-FROM alpine:3.14
+# 베이스 이미지를 Alpine Linux 3.17로 선택
+FROM alpine:3.17
 # 패키지 업데이트 및 MariaDB 설치
 RUN apk add --no-cache mariadb mariadb-client openrc
 # MariaDB 설정 파일 복사
