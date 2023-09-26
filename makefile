@@ -1,4 +1,4 @@
-WORDPRESS_STORAGE_PATH = /home/kyeonkim/data/WordPress
+WORDPRESS_STORAGE_PATH = /home/kyeonkim/data/Server
 DB_STORAGE_PATH = /home/kyeonkim/data/DB
 
 all:
@@ -7,7 +7,8 @@ all:
 	cd srcs && docker compose up -d
 
 clean:
-	cd srcs && docker compose down
+	cd srcs && docker compose down -v
+	docker image prune -af
 
 fclean:
 	cd srcs && docker compose down -v

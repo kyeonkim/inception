@@ -1,7 +1,13 @@
 services:
   mariadb:
     env_file: .env
-    build: ./requirements/mariadb
+    build:
+      context: ./requirements/mariadb
+      args:
+        WORDPRESS_DB_NAME: $WORDPRESS_DB_NAME
+        WORDPRESS_DB_USER: $WORDPRESS_DB_USER
+        WORDPRESS_DB_PASSWORD: $WORDPRESS_DB_PASSWORD
+        WORDPRESS_DB_HOST: $WORDPRESS_DB_HOST
     image: mariadb:inception
     container_name: mariadb
     expose:
@@ -19,7 +25,7 @@ services:
     expose:
       - 9000
     volumes: 
-      - wp_data:/var/www/html/wordpress
+      - server_data:/var/www/html/wordpress
     restart: always
     networks: # 컨테이너 간 네트워크 공유
       - dbWordpressNet
@@ -46,17 +52,11 @@ volumes:
       type: none
       device: '/home/kyeonkim/data/DB'
       o: bind
-  wp_data:
-    driver: local
-    driver_opts:
-      type: none
-      device: '/home/kyeonkim/data/WordPress'
-      o: bind
   server_data:
     driver: local
     driver_opts:
       type: none
-      device: '/home/kyeonkim/data/WordPress'
+      device: '/home/kyeonkim/data/Server'
       o: bind
 networks:
   dbWordpressNet:
