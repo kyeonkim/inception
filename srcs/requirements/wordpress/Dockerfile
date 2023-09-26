@@ -29,10 +29,26 @@ RUN mkdir -p /var/www/html /usr/local/etc/php
 COPY ./tools/run_wordpress.sh /var/www/html
 RUN chmod +x /var/www/html/run_wordpress.sh 
 # wordpress 설치. 언어는 영어로 설정. 파일 권한을 www-data 도 접근할 수 있도록 변경.
-RUN wp core download --allow-root --path=/var/www/html/wordpress --locale=en_US
-# wp-config-sample.php > wp-config.php 파일로 변경
 WORKDIR /var/www/html/wordpress
-RUN mv wp-config-sample.php wp-config.php
+RUN wp core download --allow-root --locale=en_US
+# 환경 변수 가져오기
+ARG WORDPRESS_DB_NAME \
+    WORDPRESS_DB_USER \
+    WORDPRESS_DB_PASSWORD \
+    WORDPRESS_DB_HOST \
+    WORDPRESS_ADMIN_USER \
+    WORDPRESS_ADMIN_PASSWORD \
+    WORDPRESS_ADMIN_EMAIL \
+    WORDPRESS_USER \
+    WORDPRESS_EMAIL \
+    WORDPRESS_PASSWORD
+# wp-config.php 파일 생성
+RUN wp config create \
+--dbname=${WORDPRESS_DB_NAME} \
+--dbuser=${WORDPRESS_DB_USER} \
+--dbpass=${WORDPRESS_DB_PASSWORD} \
+--dbhost=${WORDPRESS_DB_HOST} \
+--skip-check
 # 포트 노출. 웹 서버 (예: Nginx)와 연결하기 위해 사용
 EXPOSE 9000
 # shell script 실행 중에도 signal 을 받을 수 있도록 dump-init 을 이용

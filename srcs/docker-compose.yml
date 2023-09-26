@@ -19,7 +19,19 @@ services:
       - dbWordpressNet
   wordpress_php-fpm:
     env_file: .env
-    build: ./requirements/wordpress
+    build: 
+      context: ./requirements/wordpress
+      args:
+        WORDPRESS_DB_NAME: $WORDPRESS_DB_NAME
+        WORDPRESS_DB_USER: $WORDPRESS_DB_USER
+        WORDPRESS_DB_PASSWORD: $WORDPRESS_DB_PASSWORD
+        WORDPRESS_DB_HOST: $WORDPRESS_DB_HOST
+        WORDPRESS_ADMIN_USER: $WORDPRESS_ADMIN_USER
+        WORDPRESS_ADMIN_PASSWORD: $WORDPRESS_ADMIN_PASSWORD
+        WORDPRESS_ADMIN_EMAIL: $WORDPRESS_ADMIN_EMAIL
+        WORDPRESS_USER: $WORDPRESS_USER
+        WORDPRESS_EMAIL: $WORDPRESS_EMAIL
+        WORDPRESS_PASSWORD: $WORDPRESS_PASSWORD
     image: wordpress-php:inception
     container_name: wordpress_php-fpm
     expose:
