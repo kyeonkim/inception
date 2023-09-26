@@ -1,21 +1,19 @@
 WORDPRESS_STORAGE_PATH = /home/kyeonkim/data/Server
 DB_STORAGE_PATH = /home/kyeonkim/data/DB
+SRCS_PATH = /home/kyeonkim/inception/srcs
 
 all:
 	mkdir -p $(WORDPRESS_STORAGE_PATH)
 	mkdir -p $(DB_STORAGE_PATH)
-	cd srcs && docker compose up -d
-
+	cd $(SRCS_PATH) && docker compose up -d
 clean:
-	cd srcs && docker compose down -v
+	cd $(SRCS_PATH) && docker compose down -v
 	docker image prune -af
-
 fclean:
-	cd srcs && docker compose down -v
+	cd $(SRCS_PATH) && docker compose down -v
 	docker image prune -af
-	rm -rf $(DB_STORAGE_PATH)
-	rm -rf $(WORDPRESS_STORAGE_PATH)
-
+	sudo rm -rf $(DB_STORAGE_PATH)
+	sudo rm -rf $(WORDPRESS_STORAGE_PATH)
 re:
 	make fclean
 	make all
