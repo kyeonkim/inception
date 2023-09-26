@@ -45,6 +45,7 @@ services:
     depends_on: # 해당 컨테이너가 실행되기 전에 실행할 컨테이너를 설정
       - mariadb
   nginx:
+      env_file: .env
       build: ./requirements/nginx
       image: nginx:inception
       container_name: nginx
