@@ -7,8 +7,7 @@ all:
 	mkdir -p $(DB_STORAGE_PATH)
 	cd $(SRCS_PATH) && docker compose up -d
 clean:
-	cd $(SRCS_PATH) && docker compose down -v
-	docker image prune -af
+	cd $(SRCS_PATH) && docker compose down
 fclean:
 	cd $(SRCS_PATH) && docker compose down -v
 	docker image prune -af
@@ -17,5 +16,9 @@ fclean:
 re:
 	make fclean
 	make all
+logs:
+	cd $(SRCS_PATH) && docker compose logs -f
+in-db:
+	cd $(SRCS_PATH) && docker exec -it mariadb sh
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re logs

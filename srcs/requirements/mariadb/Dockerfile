@@ -1,7 +1,7 @@
 # 베이스 이미지를 Alpine Linux 3.17로 선택
 FROM alpine:3.17
 # 패키지 업데이트 및 MariaDB 설치
-RUN apk add --no-cache mariadb mariadb-client openrc
+RUN apk add --no-cache mariadb mariadb-client openrc dumb-init
 # openrc 설정
 RUN mkdir -p /run/openrc && touch /run/openrc/softlevel
 # MariaDB 설정 파일 복사
@@ -17,7 +17,11 @@ ARG WORDPRESS_DB_NAME WORDPRESS_DB_USER WORDPRESS_DB_PASSWORD WORDPRESS_DB_HOST
 COPY ./tools/create_database.sh /var/run/mysqld/
 RUN chmod +x /var/run/mysqld/create_database.sh
 RUN sh /var/run/mysqld/create_database.sh
+# health check
+HEALTHCHECK --interval=10s --timeout=60s --retries=5 CMD mysqladmin ping -h localhost
 # 포트 노출
 EXPOSE 3306
+# shell script 실행 중에도 signal 을 받을 수 있도록 dump-init 을 이용
+ENTRYPOINT ["/usr/bin/dumb-init", "--"]
 # mariadb 실행
 CMD ["/usr/bin/mysqld", "--user=mysql"]

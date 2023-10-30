@@ -35,13 +35,7 @@ RUN wp core download --allow-root --locale=en_US
 ARG WORDPRESS_DB_NAME \
     WORDPRESS_DB_USER \
     WORDPRESS_DB_PASSWORD \
-    WORDPRESS_DB_HOST \
-    WORDPRESS_ADMIN_USER \
-    WORDPRESS_ADMIN_PASSWORD \
-    WORDPRESS_ADMIN_EMAIL \
-    WORDPRESS_USER \
-    WORDPRESS_EMAIL \
-    WORDPRESS_PASSWORD
+    WORDPRESS_DB_HOST
 # wp-config.php 파일 생성
 RUN wp config create \
 --dbname=${WORDPRESS_DB_NAME} \
