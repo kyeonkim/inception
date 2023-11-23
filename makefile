@@ -1,11 +1,11 @@
 WORDPRESS_STORAGE_PATH = /home/kyeonkim/data/Server
 DB_STORAGE_PATH = /home/kyeonkim/data/DB
-SRCS_PATH = /home/kyeonkim/inception/srcs
+SRCS_PATH = ./srcs
 
 all:
 	mkdir -p $(WORDPRESS_STORAGE_PATH)
 	mkdir -p $(DB_STORAGE_PATH)
-	cd $(SRCS_PATH) && docker compose up -d
+	cd $(SRCS_PATH) && docker compose up --build -d
 clean:
 	cd $(SRCS_PATH) && docker compose down
 fclean:

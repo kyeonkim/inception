@@ -13,7 +13,7 @@ COPY ./conf/default.conf /etc/nginx/temp.http.d
 RUN mkdir -p /run/nginx
 COPY ./tools/run_nginx.sh /run/nginx
 RUN chmod +x /run/nginx/run_nginx.sh
-# 포트 노출
+# 노출한 포트를 표시
 EXPOSE 443
 # shell script 실행 중에도 signal 을 받을 수 있도록 dump-init 을 이용
 ENTRYPOINT ["/usr/bin/dumb-init", "--"]

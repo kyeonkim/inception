@@ -19,7 +19,7 @@ RUN chmod +x /var/run/mysqld/create_database.sh
 RUN sh /var/run/mysqld/create_database.sh
 # health check
 HEALTHCHECK --interval=10s --timeout=60s --retries=5 CMD mysqladmin ping -h localhost
-# 포트 노출
+# 노출한 포트를 표시
 EXPOSE 3306
 # shell script 실행 중에도 signal 을 받을 수 있도록 dump-init 을 이용
 ENTRYPOINT ["/usr/bin/dumb-init", "--"]

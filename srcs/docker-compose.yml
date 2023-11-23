@@ -8,7 +8,7 @@ services:
         WORDPRESS_DB_USER: $WORDPRESS_DB_USER
         WORDPRESS_DB_PASSWORD: $WORDPRESS_DB_PASSWORD
         WORDPRESS_DB_HOST: $WORDPRESS_DB_HOST
-    image: mariadb:inception
+    image: mariadb
     container_name: mariadb
     expose:
       - 3306
@@ -16,7 +16,7 @@ services:
       - db_data:/var/lib/mysql
     restart: always
     networks:
-      - dbWordpressNet
+      - dockerMyNet
   wordpress_php-fpm:
     env_file: .env
     build: 
@@ -26,7 +26,7 @@ services:
         WORDPRESS_DB_USER: $WORDPRESS_DB_USER
         WORDPRESS_DB_PASSWORD: $WORDPRESS_DB_PASSWORD
         WORDPRESS_DB_HOST: $WORDPRESS_DB_HOST
-    image: wordpress-php:inception
+    image: wordpress-php
     container_name: wordpress_php-fpm
     expose:
       - 9000
@@ -34,15 +34,14 @@ services:
       - server_data:/var/www/html/wordpress
     restart: always
     networks: # 컨테이너 간 네트워크 공유
-      - dbWordpressNet
-      - nginxWordpressNet
+      - dockerMyNet
     depends_on: # 해당 컨테이너가 실행되기 전에 실행할 컨테이너를 설정
       mariadb:
         condition: service_healthy
   nginx:
       env_file: .env
       build: ./requirements/nginx
-      image: nginx:inception
+      image: nginx
       container_name: nginx
       restart: always
       ports:
@@ -50,7 +49,7 @@ services:
       volumes:
         - server_data:/var/www/html/wordpress
       networks:
-        - nginxWordpressNet
+        - dockerMyNet
       depends_on:
         - wordpress_php-fpm
 volumes:
@@ -67,7 +66,5 @@ volumes:
       device: '/home/kyeonkim/data/Server'
       o: bind
 networks:
-  dbWordpressNet:
-    driver: bridge
-  nginxWordpressNet:
+  dockerMyNet:
     driver: bridge
